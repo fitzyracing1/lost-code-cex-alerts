@@ -1,28 +1,91 @@
 # lost-code-cex-alerts
 
-A standalone, read-only watcher that turns lost-code and codebase-change events in the public
-GitHub repositories of **CEX-listed tokens** into informational alerts: a JSON alert log, an
-RSS 2.0 feed, a Markdown digest, and webhook payloads.
+## Drop-in Python dependency for centralized exchanges (CEXs)
+
+`lost-code-cex-alerts` lets an exchange watch the public GitHub repositories behind the tokens it
+lists and turn lost-code and codebase-change events into factual notifications for its users.
+Embed `CexCodeWatcher` in your backend or notification pipeline: it polls GitHub read-only,
+keeps state in your own storage, and calls your code for every new alert.
 
 > Informational only. Alerts are factual observations of public GitHub repositories (HTTP status,
 > commits, branches, releases, licenses). Nothing here is financial or trading advice.
 
-This is a separate project inspired by the event types of
-[lost-code-crypto](https://github.com/fitzyracing1/lost-code-crypto) (`REPO_DELETED`,
-`DMCA_TAKEDOWN`, `FORCE_PUSH_ORPHAN`, `BRANCH_DELETED`, `MASS_DELETION`). That project is not
-modified or imported.
+Pure Python 3.9+ standard library, no dependencies, typed (`py.typed`), MIT licensed.
+Only HTTP GET requests are made to GitHub.
 
-Pure Python 3 standard library. No dependencies. Only HTTP GET requests are made to GitHub.
-
-## Quick start
+### Install
 
 ```bash
-python3 -m lost_code_cex_alerts list-tokens
-python3 -m lost_code_cex_alerts demo --out demo-out
-python3 -m lost_code_cex_alerts scan --live --state state.json --out out/
-python3 -m lost_code_cex_alerts scan --live --use-gh --state state.json --out out/
-python3 -m unittest discover -s tests -v
+pip install git+https://github.com/fitzyracing1/lost-code-cex-alerts.git
 ```
+
+### Quickstart
+
+```python
+from lost_code_cex_alerts import CexCodeWatcher, CallbackStateStore, TokenRepo
+
+def notify_users(alert):                      # alert is an Alert object (alert.to_dict() for JSON)
+    queue_for_delivery(alert.to_dict())
+
+watcher = CexCodeWatcher(
+    exchange="my-exchange",
+    tokens=[TokenRepo("BTC", "bitcoin/bitcoin"), {"symbol": "ETH", "repo": "ethereum/go-ethereum"}],
+    state_store=CallbackStateStore(load_fn=redis_load, save_fn=redis_save),  # your Redis/Postgres/DynamoDB
+    on_alert=notify_users,
+)
+result = watcher.poll()                      # first poll records a baseline and emits no alerts
+notifications = watcher.alerts_to_user_notifications(result.alerts)
+```
+
+Leave `tokens` out to watch the built-in registry of 15 major tokens (filtered to your exchange
+when its name matches Coinbase, Kraken, Binance, OKX or Gemini). Add or remove listings at runtime
+with `watcher.register_token("SOL", "anza-xyz/agave")` and `watcher.unregister_token("SOL")`; a newly
+registered token is baselined on the next poll.
+
+### User notifications
+
+`alerts_to_user_notifications(alerts)` returns one dict per alert, ready for user banners, push
+notifications, email or status pages:
+
+```json
+{
+  "title": "[CRITICAL] DOGE: Repo deleted",
+  "body": "The public repository demo/dogecoin is no longer reachable (HTTP 404: deleted, renamed or made private). ...",
+  "severity": "CRITICAL",
+  "token": "DOGE",
+  "exchange": "my-exchange",
+  "event_type": "REPO_DELETED",
+  "repo_url": "https://github.com/demo/dogecoin",
+  "commit_url": null,
+  "disclaimer": "Informational only: factual observations of public GitHub repositories. Not financial or trading advice."
+}
+```
+
+The exchange decides whether and how to show these to users.
+
+### Library API
+
+| Name | Purpose |
+|---|---|
+| `CexCodeWatcher(exchange, tokens=None, state_store=None, on_alert=None, fetcher=None, thresholds=None)` | Embeddable watcher. |
+| `watcher.poll(now=None) -> PollResult` | One read-only poll cycle. `PollResult(exchange, checked_at, alerts, errors, snapshots, baseline, listener_errors)`. |
+| `watcher.register_token(symbol, repo, name=None, cexs=None)` / `watcher.unregister_token(symbol)` | Manage listed tokens. |
+| `watcher.add_listener(callback)` / `watcher.remove_listener(callback)` | Alert callbacks `on_alert(alert)`. A listener that raises is recorded in `listener_errors`; other listeners still run. |
+| `watcher.alerts_to_user_notifications(alerts)` | Exchange-facing notification payloads. |
+| `StateStore` | Protocol: `load() -> dict`, `save(state) -> None`. |
+| `MemoryStateStore()` | In-memory state (tests, single worker). |
+| `JsonFileStateStore(path)` | Atomic JSON file state (temp file + replace). |
+| `CallbackStateStore(load_fn, save_fn)` | Adapter for Redis, Postgres, DynamoDB or any backend. |
+| `TokenRepo(symbol, repo, name=None, cexs=[])` | A listed token and its source repository. |
+| `DetectionThresholds(...)` | MASS_DELETION / LARGE_DIFF thresholds. |
+| `RepoFetcher` | Protocol for fetchers (`UrllibFetcher`, `GhCliFetcher`, `MockFetcher`). |
+| `get_alert_schema()` | JSON Schema (draft 2020-12) for the `Alert` object and the notification payload, also shipped as `lost_code_cex_alerts/alert-schema.json`. |
+
+State layout is the same JSON the CLI writes with `--state`, so a CLI baseline (for example
+`live-baseline/state.json`) can seed a `JsonFileStateStore`.
+
+Transient GitHub failures (network errors, 403 rate limits, 5xx) are reported in
+`PollResult.errors`; they never produce alerts and never overwrite the stored snapshot.
 
 ## How it works
 

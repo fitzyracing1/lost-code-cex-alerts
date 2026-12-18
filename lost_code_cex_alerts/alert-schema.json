@@ -1,0 +1,223 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/fitzyracing1/lost-code-cex-alerts/blob/main/lost_code_cex_alerts/alert-schema.json",
+  "title": "lost-code-cex-alerts alert and user notification payloads",
+  "description": "Describes the Alert object and the user notification payload. Informational only; not financial or trading advice.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/alert"
+    },
+    {
+      "$ref": "#/$defs/user_notification"
+    }
+  ],
+  "$defs": {
+    "alert": {
+      "$anchor": "alert",
+      "type": "object",
+      "description": "One alert emitted by lost-code-cex-alerts (Alert.to_dict()).",
+      "required": [
+        "id",
+        "event_type",
+        "severity",
+        "category",
+        "repo",
+        "symbol",
+        "token_name",
+        "cexs",
+        "observed_at",
+        "title",
+        "summary",
+        "links",
+        "details"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{16}$",
+          "description": "Stable content fingerprint (excludes observation time)."
+        },
+        "event_type": {
+          "type": "string",
+          "enum": [
+            "REPO_DELETED",
+            "DMCA_TAKEDOWN",
+            "REPO_ARCHIVED",
+            "FORCE_PUSH_ORPHAN",
+            "BRANCH_DELETED",
+            "MASS_DELETION",
+            "NEW_COMMITS",
+            "LARGE_DIFF",
+            "RELEASE_PUBLISHED",
+            "LICENSE_CHANGED",
+            "DEFAULT_BRANCH_CHANGED",
+            "REPO_RESTORED"
+          ]
+        },
+        "severity": {
+          "type": "string",
+          "enum": [
+            "CRITICAL",
+            "HIGH",
+            "MEDIUM",
+            "INFO"
+          ]
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "lost_code",
+            "codebase_change"
+          ]
+        },
+        "repo": {
+          "type": "string",
+          "pattern": "^[^/\\s]+/[^/\\s]+$"
+        },
+        "symbol": {
+          "type": "string"
+        },
+        "token_name": {
+          "type": "string"
+        },
+        "cexs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "observed_at": {
+          "type": "string",
+          "description": "ISO 8601 UTC timestamp of the poll that observed the change."
+        },
+        "title": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "links": {
+          "type": "object",
+          "required": [
+            "repo"
+          ],
+          "properties": {
+            "repo": {
+              "type": "string",
+              "format": "uri"
+            },
+            "commit": {
+              "type": "string",
+              "format": "uri"
+            },
+            "previous_commit": {
+              "type": "string",
+              "format": "uri"
+            },
+            "compare": {
+              "type": "string",
+              "format": "uri"
+            },
+            "release": {
+              "type": "string",
+              "format": "uri"
+            },
+            "branches": {
+              "type": "string",
+              "format": "uri"
+            },
+            "license": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "additionalProperties": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "details": {
+          "type": "object",
+          "description": "Event-specific facts (heads, branch names, diff stats, thresholds, ...)."
+        }
+      },
+      "additionalProperties": false
+    },
+    "user_notification": {
+      "$anchor": "user_notification",
+      "type": "object",
+      "description": "Exchange-facing user notification payload from CexCodeWatcher.alerts_to_user_notifications().",
+      "required": [
+        "title",
+        "body",
+        "severity",
+        "token",
+        "exchange",
+        "event_type",
+        "repo_url",
+        "commit_url",
+        "disclaimer"
+      ],
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "body": {
+          "type": "string"
+        },
+        "severity": {
+          "type": "string",
+          "enum": [
+            "CRITICAL",
+            "HIGH",
+            "MEDIUM",
+            "INFO"
+          ]
+        },
+        "token": {
+          "type": "string"
+        },
+        "exchange": {
+          "type": "string"
+        },
+        "event_type": {
+          "type": "string",
+          "enum": [
+            "REPO_DELETED",
+            "DMCA_TAKEDOWN",
+            "REPO_ARCHIVED",
+            "FORCE_PUSH_ORPHAN",
+            "BRANCH_DELETED",
+            "MASS_DELETION",
+            "NEW_COMMITS",
+            "LARGE_DIFF",
+            "RELEASE_PUBLISHED",
+            "LICENSE_CHANGED",
+            "DEFAULT_BRANCH_CHANGED",
+            "REPO_RESTORED"
+          ]
+        },
+        "repo_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "commit_url": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uri"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Commit, compare, previous commit or release link; null if none applies."
+        },
+        "disclaimer": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
