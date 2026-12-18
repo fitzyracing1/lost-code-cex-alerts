@@ -1,0 +1,33 @@
+{
+  "username": "lost-code-cex-alerts",
+  "content": "1 alert(s)",
+  "embeds": [
+    {
+      "title": "[CRITICAL] REPO_DELETED: DOGE (demo/dogecoin) repository returns 404",
+      "description": "The public repository demo/dogecoin is no longer reachable (HTTP 404: deleted, renamed or made private). Last seen default-branch head: a379c3af477a.",
+      "url": "https://github.com/demo/dogecoin",
+      "color": 11534368,
+      "timestamp": "2026-12-07T00:00:00Z",
+      "fields": [
+        {
+          "name": "Token",
+          "value": "DOGE (Dogecoin)",
+          "inline": true
+        },
+        {
+          "name": "Listed on",
+          "value": "Kraken, Binance",
+          "inline": true
+        },
+        {
+          "name": "Repository",
+          "value": "demo/dogecoin",
+          "inline": true
+        }
+      ],
+      "footer": {
+        "text": "Informational only: factual observations of public GitHub repositories. Not financial or trading advice."
+      }
+    }
+  ]
+}

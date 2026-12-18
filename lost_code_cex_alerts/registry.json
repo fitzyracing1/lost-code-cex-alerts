@@ -1,0 +1,31 @@
+{
+  "description": "Curated mapping of CEX-listed tokens to their main public GitHub source repository and the centralized exchanges whose public market-data APIs listed the token.",
+  "cex_listings_checked_at": "2026-12-18",
+  "cex_listing_sources": {
+    "Coinbase": "https://api.exchange.coinbase.com/products (status online)",
+    "Kraken": "https://api.kraken.com/0/public/Assets",
+    "Binance": "https://data-api.binance.vision/api/v3/exchangeInfo (spot, status TRADING)",
+    "OKX": "https://www.okx.com/api/v5/public/instruments?instType=SPOT (state live)",
+    "Gemini": "https://api.gemini.com/v1/symbols"
+  },
+  "cex_not_verified": {
+    "Bybit": "Bybit's public API returned HTTP 403 from the build environment, so Bybit listings were not verified and are not listed."
+  },
+  "tokens": [
+    {"symbol": "BTC", "name": "Bitcoin", "repo": "bitcoin/bitcoin", "cexs": ["Coinbase", "Kraken", "Binance", "OKX", "Gemini"]},
+    {"symbol": "ETH", "name": "Ether", "repo": "ethereum/go-ethereum", "cexs": ["Coinbase", "Kraken", "Binance", "OKX", "Gemini"]},
+    {"symbol": "SOL", "name": "Solana", "repo": "anza-xyz/agave", "cexs": ["Coinbase", "Kraken", "Binance", "OKX", "Gemini"]},
+    {"symbol": "LINK", "name": "Chainlink", "repo": "smartcontractkit/chainlink", "cexs": ["Coinbase", "Kraken", "Binance", "OKX", "Gemini"]},
+    {"symbol": "UNI", "name": "Uniswap", "repo": "Uniswap/v3-core", "cexs": ["Coinbase", "Kraken", "Binance", "OKX", "Gemini"]},
+    {"symbol": "AAVE", "name": "Aave", "repo": "aave/aave-v3-core", "cexs": ["Coinbase", "Kraken", "Binance", "OKX", "Gemini"]},
+    {"symbol": "ARB", "name": "Arbitrum", "repo": "OffchainLabs/nitro", "cexs": ["Coinbase", "Kraken", "Binance", "OKX", "Gemini"]},
+    {"symbol": "OP", "name": "Optimism", "repo": "ethereum-optimism/optimism", "cexs": ["Coinbase", "Kraken", "Binance", "OKX", "Gemini"]},
+    {"symbol": "SUI", "name": "Sui", "repo": "MystenLabs/sui", "cexs": ["Coinbase", "Kraken", "Binance", "OKX", "Gemini"]},
+    {"symbol": "AVAX", "name": "Avalanche", "repo": "ava-labs/avalanchego", "cexs": ["Coinbase", "Kraken", "Binance", "OKX", "Gemini"]},
+    {"symbol": "DOT", "name": "Polkadot", "repo": "paritytech/polkadot-sdk", "cexs": ["Coinbase", "Kraken", "Binance", "OKX", "Gemini"]},
+    {"symbol": "ATOM", "name": "Cosmos", "repo": "cosmos/cosmos-sdk", "cexs": ["Coinbase", "Kraken", "Binance", "OKX", "Gemini"]},
+    {"symbol": "NEAR", "name": "NEAR Protocol", "repo": "near/nearcore", "cexs": ["Coinbase", "Kraken", "Binance", "OKX", "Gemini"]},
+    {"symbol": "LTC", "name": "Litecoin", "repo": "litecoin-project/litecoin", "cexs": ["Coinbase", "Kraken", "Binance", "OKX", "Gemini"]},
+    {"symbol": "DOGE", "name": "Dogecoin", "repo": "dogecoin/dogecoin", "cexs": ["Coinbase", "Kraken", "Binance", "OKX", "Gemini"]}
+  ]
+}

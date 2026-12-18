@@ -1,0 +1,13 @@
+{
+  "generated_at": "2026-12-18T19:14:41Z",
+  "disclaimer": "Informational only: factual observations of public GitHub repositories. Not financial or trading advice.",
+  "count": 0,
+  "by_severity": {
+    "CRITICAL": 0,
+    "HIGH": 0,
+    "MEDIUM": 0,
+    "INFO": 0
+  },
+  "new_this_run": 0,
+  "alerts": []
+}

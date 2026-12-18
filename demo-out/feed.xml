@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0">
+  <channel>
+    <title>lost-code-cex-alerts</title>
+    <link>https://github.com/fitzyracing1/lost-code-cex-alerts</link>
+    <description>Public informational alerts about lost code and codebase changes in GitHub repositories of CEX-listed tokens. Informational only: factual observations of public GitHub repositories. Not financial or trading advice.</description>
+    <language>en-us</language>
+    <lastBuildDate>Mon, 07 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <generator>lost-code-cex-alerts</generator>
+    <item>
+      <title>[CRITICAL] REPO_DELETED: DOGE (demo/dogecoin) repository returns 404</title>
+      <link>https://github.com/demo/dogecoin</link>
+      <description>The public repository demo/dogecoin is no longer reachable (HTTP 404: deleted, renamed or made private). Last seen default-branch head: a379c3af477a. Token: DOGE (Dogecoin). Repository: demo/dogecoin. Listed on: Kraken, Binance. Links: repo: https://github.com/demo/dogecoin</description>
+      <guid isPermaLink="false">lost-code-cex-alerts:376599f13bbfeadf</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
+      <category>REPO_DELETED</category>
+      <category>severity:CRITICAL</category>
+      <category>token:DOGE</category>
+      <category>cex:Kraken</category>
+      <category>cex:Binance</category>
+    </item>
+    <item>
+      <title>[CRITICAL] DMCA_TAKEDOWN: AVAX (demo/avalanchego) repository returns 451</title>
+      <link>https://github.com/demo/avalanchego</link>
+      <description>The public repository demo/avalanchego returns HTTP 451 (unavailable for legal reasons, e.g. a DMCA takedown). Last seen default-branch head: 6e219f03136c. Token: AVAX (Avalanche). Repository: demo/avalanchego. Listed on: Coinbase, Gemini. Links: repo: https://github.com/demo/avalanchego</description>
+      <guid isPermaLink="false">lost-code-cex-alerts:18ac814e233fee57</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+      <category>DMCA_TAKEDOWN</category>
+      <category>severity:CRITICAL</category>
+      <category>token:AVAX</category>
+      <category>cex:Coinbase</category>
+      <category>cex:Gemini</category>
+    </item>
+    <item>
+      <title>[HIGH] REPO_ARCHIVED: LTC (demo/litecoin) was archived</title>
+      <link>https://github.com/demo/litecoin</link>
+      <description>The repository demo/litecoin is now marked archived (read-only) on GitHub. Token: LTC (Litecoin). Repository: demo/litecoin. Listed on: Coinbase. Links: repo: https://github.com/demo/litecoin</description>
+      <guid isPermaLink="false">lost-code-cex-alerts:4763fc82209e6053</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+      <category>REPO_ARCHIVED</category>
+      <category>severity:HIGH</category>
+      <category>token:LTC</category>
+      <category>cex:Coinbase</category>
+    </item>
+    <item>
+      <title>[HIGH] MASS_DELETION: UNI (demo/v3-core) 2400 lines deleted, 25 files removed</title>
+      <link>https://github.com/demo/v3-core/compare/56820fd85335fb5018796b7075519c1ce0c4af42...3e42bae77d986ac97e2e6aac47d7362759f1f734</link>
+      <description>Between 56820fd85335 and 3e42bae77d98 on demo/v3-core, the compare diff shows 2400 deleted lines and 25 removed files (thresholds: 500 deletions or 20 removed files), across 30 changed files. Token: UNI (Uniswap). Repository: demo/v3-core. Listed on: Binance, OKX. Links: compare: https://github.com/demo/v3-core/compare/56820fd85335fb5018796b7075519c1ce0c4af42...3e42bae77d986ac97e2e6aac47d7362759f1f734 | repo: https://github.com/demo/v3-core</description>
+      <guid isPermaLink="false">lost-code-cex-alerts:eb468bbaec910367</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 GMT</pubDate>
+      <category>MASS_DELETION</category>
+      <category>severity:HIGH</category>
+      <category>token:UNI</category>
+      <category>cex:Binance</category>
+      <category>cex:OKX</category>
+    </item>
+    <item>
+      <title>[INFO] NEW_COMMITS: UNI (demo/v3-core) 1 new commit(s) on main</title>
+      <link>https://github.com/demo/v3-core/compare/56820fd85335fb5018796b7075519c1ce0c4af42...3e42bae77d986ac97e2e6aac47d7362759f1f734</link>
+      <description>The default branch main of demo/v3-core moved from 56820fd85335 to 3e42bae77d98 (1 commit(s) ahead). Latest commit: remove legacy contracts Token: UNI (Uniswap). Repository: demo/v3-core. Listed on: Binance, OKX. Links: commit: https://github.com/demo/v3-core/commit/3e42bae77d986ac97e2e6aac47d7362759f1f734 | compare: https://github.com/demo/v3-core/compare/56820fd85335fb5018796b7075519c1ce0c4af42...3e42bae77d986ac97e2e6aac47d7362759f1f734 | repo: https://github.com/demo/v3-core</description>
+      <guid isPermaLink="false">lost-code-cex-alerts:23e139c33ce05a03</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 GMT</pubDate>
+      <category>NEW_COMMITS</category>
+      <category>severity:INFO</category>
+      <category>token:UNI</category>
+      <category>cex:Binance</category>
+      <category>cex:OKX</category>
+    </item>
+    <item>
+      <title>[MEDIUM] BRANCH_DELETED: LINK (demo/chainlink) branch feature/x deleted</title>
+      <link>https://github.com/demo/chainlink/commit/bc40cbd02e14eee5e49134f9a1a2414d90718ee0</link>
+      <description>Branch feature/x of demo/chainlink (head bc40cbd02e14) is no longer listed. Token: LINK (Chainlink). Repository: demo/chainlink. Listed on: Coinbase, Kraken. Links: branches: https://github.com/demo/chainlink/branches | previous_commit: https://github.com/demo/chainlink/commit/bc40cbd02e14eee5e49134f9a1a2414d90718ee0 | repo: https://github.com/demo/chainlink</description>
+      <guid isPermaLink="false">lost-code-cex-alerts:ae4f87cbf162a2bf</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+      <category>BRANCH_DELETED</category>
+      <category>severity:MEDIUM</category>
+      <category>token:LINK</category>
+      <category>cex:Coinbase</category>
+      <category>cex:Kraken</category>
+    </item>
+    <item>
+      <title>[HIGH] FORCE_PUSH_ORPHAN: SOL (demo/agave) history rewritten on main</title>
+      <link>https://github.com/demo/agave/compare/daf4c57525bc0c7ac08403b1c4f207ac13e212fc...45bdbd6d4be38cd2aa1156b65fd4b4cad5a3165a</link>
+      <description>The previous head daf4c57525bc of demo/agave on main is no longer an ancestor of the current head 45bdbd6d4be3 (compare status diverged (behind_by 3)). Commits that were on the branch before may no longer be reachable from it. Token: SOL (Solana). Repository: demo/agave. Listed on: OKX, Gemini. Links: commit: https://github.com/demo/agave/commit/45bdbd6d4be38cd2aa1156b65fd4b4cad5a3165a | compare: https://github.com/demo/agave/compare/daf4c57525bc0c7ac08403b1c4f207ac13e212fc...45bdbd6d4be38cd2aa1156b65fd4b4cad5a3165a | previous_commit: https://github.com/demo/agave/commit/daf4c57525bc0c7ac08403b1c4f207ac13e212fc | repo: https://github.com/demo/agave</description>
+      <guid isPermaLink="false">lost-code-cex-alerts:e81ab1f78584ebae</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>
+      <category>FORCE_PUSH_ORPHAN</category>
+      <category>severity:HIGH</category>
+      <category>token:SOL</category>
+      <category>cex:OKX</category>
+      <category>cex:Gemini</category>
+    </item>
+    <item>
+      <title>[MEDIUM] LARGE_DIFF: BTC (demo/bitcoin) 60 files changed (+1500/-300)</title>
+      <link>https://github.com/demo/bitcoin/compare/d60241c7a861caec24a4b251c55b3816908fdb29...236cc98abe3bdba437bf2dbd6b9dd8003e65620a</link>
+      <description>Between d60241c7a861 and 236cc98abe3b on demo/bitcoin, 60 files changed with 1500 additions and 300 deletions. Token: BTC (Bitcoin). Repository: demo/bitcoin. Listed on: Coinbase, Kraken. Links: compare: https://github.com/demo/bitcoin/compare/d60241c7a861caec24a4b251c55b3816908fdb29...236cc98abe3bdba437bf2dbd6b9dd8003e65620a | repo: https://github.com/demo/bitcoin</description>
+      <guid isPermaLink="false">lost-code-cex-alerts:4ccef5da0cc2c20b</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+      <category>LARGE_DIFF</category>
+      <category>severity:MEDIUM</category>
+      <category>token:BTC</category>
+      <category>cex:Coinbase</category>
+      <category>cex:Kraken</category>
+    </item>
+    <item>
+      <title>[MEDIUM] LICENSE_CHANGED: LTC (demo/litecoin) license MIT -&gt; Apache-2.0</title>
+      <link>https://github.com/demo/litecoin</link>
+      <description>The license GitHub detects for demo/litecoin changed from MIT to Apache-2.0. Token: LTC (Litecoin). Repository: demo/litecoin. Listed on: Coinbase. Links: license: https://github.com/demo/litecoin/blob/master/LICENSE | repo: https://github.com/demo/litecoin</description>
+      <guid isPermaLink="false">lost-code-cex-alerts:a200babd25ceb28f</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+      <category>LICENSE_CHANGED</category>
+      <category>severity:MEDIUM</category>
+      <category>token:LTC</category>
+      <category>cex:Coinbase</category>
+    </item>
+    <item>
+      <title>[INFO] NEW_COMMITS: BTC (demo/bitcoin) 4 new commit(s) on master</title>
+      <link>https://github.com/demo/bitcoin/compare/d60241c7a861caec24a4b251c55b3816908fdb29...236cc98abe3bdba437bf2dbd6b9dd8003e65620a</link>
+      <description>The default branch master of demo/bitcoin moved from d60241c7a861 to 236cc98abe3b (4 commit(s) ahead). Latest commit: refactor p2p Token: BTC (Bitcoin). Repository: demo/bitcoin. Listed on: Coinbase, Kraken. Links: commit: https://github.com/demo/bitcoin/commit/236cc98abe3bdba437bf2dbd6b9dd8003e65620a | compare: https://github.com/demo/bitcoin/compare/d60241c7a861caec24a4b251c55b3816908fdb29...236cc98abe3bdba437bf2dbd6b9dd8003e65620a | repo: https://github.com/demo/bitcoin</description>
+      <guid isPermaLink="false">lost-code-cex-alerts:d5385c9f924a23b9</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+      <category>NEW_COMMITS</category>
+      <category>severity:INFO</category>
+      <category>token:BTC</category>
+      <category>cex:Coinbase</category>
+      <category>cex:Kraken</category>
+    </item>
+    <item>
+      <title>[INFO] RELEASE_PUBLISHED: ETH (demo/geth) release v1.1.0</title>
+      <link>https://github.com/demo/geth/releases/tag/v1.1.0</link>
+      <description>A new latest release v1.1.0 was published on demo/geth (previous latest: v1.0.0). Token: ETH (Ether). Repository: demo/geth. Listed on: Coinbase, Binance. Links: release: https://github.com/demo/geth/releases/tag/v1.1.0 | repo: https://github.com/demo/geth</description>
+      <guid isPermaLink="false">lost-code-cex-alerts:d0df05c66a179ca0</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+      <category>RELEASE_PUBLISHED</category>
+      <category>severity:INFO</category>
+      <category>token:ETH</category>
+      <category>cex:Coinbase</category>
+      <category>cex:Binance</category>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0">
+  <channel>
+    <title>lost-code-cex-alerts</title>
+    <link>https://github.com/fitzyracing1/lost-code-cex-alerts</link>
+    <description>Public informational alerts about lost code and codebase changes in GitHub repositories of CEX-listed tokens. Informational only: factual observations of public GitHub repositories. Not financial or trading advice.</description>
+    <language>en-us</language>
+    <lastBuildDate>Fri, 18 Dec 2026 19:14:41 GMT</lastBuildDate>
+    <generator>lost-code-cex-alerts</generator>
+  </channel>
+</rss>

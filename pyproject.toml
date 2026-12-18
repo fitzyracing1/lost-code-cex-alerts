@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lost-code-cex-alerts"
+version = "0.1.0"
+description = "Read-only watcher for lost-code and codebase-change events in the public GitHub repositories of CEX-listed tokens"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+dependencies = []
+
+[project.scripts]
+lost-code-cex-alerts = "lost_code_cex_alerts.cli:main"
+
+[tool.setuptools]
+packages = ["lost_code_cex_alerts"]
+
+[tool.setuptools.package-data]
+lost_code_cex_alerts = ["registry.json"]

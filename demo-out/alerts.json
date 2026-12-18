@@ -1,0 +1,330 @@
+{
+  "generated_at": "2026-12-07T00:00:00Z",
+  "disclaimer": "Informational only: factual observations of public GitHub repositories. Not financial or trading advice.",
+  "count": 11,
+  "by_severity": {
+    "CRITICAL": 2,
+    "HIGH": 3,
+    "MEDIUM": 3,
+    "INFO": 3
+  },
+  "new_this_run": 1,
+  "alerts": [
+    {
+      "id": "4ccef5da0cc2c20b",
+      "event_type": "LARGE_DIFF",
+      "severity": "MEDIUM",
+      "category": "codebase_change",
+      "repo": "demo/bitcoin",
+      "symbol": "BTC",
+      "token_name": "Bitcoin",
+      "cexs": [
+        "Coinbase",
+        "Kraken"
+      ],
+      "observed_at": "2026-12-02T00:00:00Z",
+      "title": "LARGE_DIFF: BTC (demo/bitcoin) 60 files changed (+1500/-300)",
+      "summary": "Between d60241c7a861 and 236cc98abe3b on demo/bitcoin, 60 files changed with 1500 additions and 300 deletions.",
+      "links": {
+        "repo": "https://github.com/demo/bitcoin",
+        "compare": "https://github.com/demo/bitcoin/compare/d60241c7a861caec24a4b251c55b3816908fdb29...236cc98abe3bdba437bf2dbd6b9dd8003e65620a"
+      },
+      "details": {
+        "files": 60,
+        "additions": 1500,
+        "deletions": 300,
+        "deleted_files": 0,
+        "files_truncated": false,
+        "before_head": "d60241c7a861caec24a4b251c55b3816908fdb29",
+        "after_head": "236cc98abe3bdba437bf2dbd6b9dd8003e65620a"
+      }
+    },
+    {
+      "id": "a200babd25ceb28f",
+      "event_type": "LICENSE_CHANGED",
+      "severity": "MEDIUM",
+      "category": "codebase_change",
+      "repo": "demo/litecoin",
+      "symbol": "LTC",
+      "token_name": "Litecoin",
+      "cexs": [
+        "Coinbase"
+      ],
+      "observed_at": "2026-12-02T00:00:00Z",
+      "title": "LICENSE_CHANGED: LTC (demo/litecoin) license MIT -> Apache-2.0",
+      "summary": "The license GitHub detects for demo/litecoin changed from MIT to Apache-2.0.",
+      "links": {
+        "repo": "https://github.com/demo/litecoin",
+        "license": "https://github.com/demo/litecoin/blob/master/LICENSE"
+      },
+      "details": {
+        "before": "MIT",
+        "after": "Apache-2.0"
+      }
+    },
+    {
+      "id": "d5385c9f924a23b9",
+      "event_type": "NEW_COMMITS",
+      "severity": "INFO",
+      "category": "codebase_change",
+      "repo": "demo/bitcoin",
+      "symbol": "BTC",
+      "token_name": "Bitcoin",
+      "cexs": [
+        "Coinbase",
+        "Kraken"
+      ],
+      "observed_at": "2026-12-02T00:00:00Z",
+      "title": "NEW_COMMITS: BTC (demo/bitcoin) 4 new commit(s) on master",
+      "summary": "The default branch master of demo/bitcoin moved from d60241c7a861 to 236cc98abe3b (4 commit(s) ahead). Latest commit: refactor p2p",
+      "links": {
+        "repo": "https://github.com/demo/bitcoin",
+        "compare": "https://github.com/demo/bitcoin/compare/d60241c7a861caec24a4b251c55b3816908fdb29...236cc98abe3bdba437bf2dbd6b9dd8003e65620a",
+        "commit": "https://github.com/demo/bitcoin/commit/236cc98abe3bdba437bf2dbd6b9dd8003e65620a"
+      },
+      "details": {
+        "branch": "master",
+        "before_head": "d60241c7a861caec24a4b251c55b3816908fdb29",
+        "after_head": "236cc98abe3bdba437bf2dbd6b9dd8003e65620a",
+        "commits_ahead": 4,
+        "latest_commit": {
+          "sha": "236cc98abe3bdba437bf2dbd6b9dd8003e65620a",
+          "date": "2026-12-01T00:00:00Z",
+          "author": "Demo Dev",
+          "message": "refactor p2p"
+        },
+        "files": 60,
+        "additions": 1500,
+        "deletions": 300
+      }
+    },
+    {
+      "id": "d0df05c66a179ca0",
+      "event_type": "RELEASE_PUBLISHED",
+      "severity": "INFO",
+      "category": "codebase_change",
+      "repo": "demo/geth",
+      "symbol": "ETH",
+      "token_name": "Ether",
+      "cexs": [
+        "Coinbase",
+        "Binance"
+      ],
+      "observed_at": "2026-12-02T00:00:00Z",
+      "title": "RELEASE_PUBLISHED: ETH (demo/geth) release v1.1.0",
+      "summary": "A new latest release v1.1.0 was published on demo/geth (previous latest: v1.0.0).",
+      "links": {
+        "repo": "https://github.com/demo/geth",
+        "release": "https://github.com/demo/geth/releases/tag/v1.1.0"
+      },
+      "details": {
+        "tag": "v1.1.0",
+        "previous_tag": "v1.0.0",
+        "published_at": "2026-11-01T00:00:00Z",
+        "name": "v1.1.0"
+      }
+    },
+    {
+      "id": "e81ab1f78584ebae",
+      "event_type": "FORCE_PUSH_ORPHAN",
+      "severity": "HIGH",
+      "category": "lost_code",
+      "repo": "demo/agave",
+      "symbol": "SOL",
+      "token_name": "Solana",
+      "cexs": [
+        "OKX",
+        "Gemini"
+      ],
+      "observed_at": "2026-12-03T00:00:00Z",
+      "title": "FORCE_PUSH_ORPHAN: SOL (demo/agave) history rewritten on main",
+      "summary": "The previous head daf4c57525bc of demo/agave on main is no longer an ancestor of the current head 45bdbd6d4be3 (compare status diverged (behind_by 3)). Commits that were on the branch before may no longer be reachable from it.",
+      "links": {
+        "repo": "https://github.com/demo/agave",
+        "compare": "https://github.com/demo/agave/compare/daf4c57525bc0c7ac08403b1c4f207ac13e212fc...45bdbd6d4be38cd2aa1156b65fd4b4cad5a3165a",
+        "previous_commit": "https://github.com/demo/agave/commit/daf4c57525bc0c7ac08403b1c4f207ac13e212fc",
+        "commit": "https://github.com/demo/agave/commit/45bdbd6d4be38cd2aa1156b65fd4b4cad5a3165a"
+      },
+      "details": {
+        "branch": "main",
+        "before_head": "daf4c57525bc0c7ac08403b1c4f207ac13e212fc",
+        "after_head": "45bdbd6d4be38cd2aa1156b65fd4b4cad5a3165a",
+        "reason": "compare status diverged (behind_by 3)",
+        "compare_status": "diverged",
+        "behind_by": 3
+      }
+    },
+    {
+      "id": "ae4f87cbf162a2bf",
+      "event_type": "BRANCH_DELETED",
+      "severity": "MEDIUM",
+      "category": "lost_code",
+      "repo": "demo/chainlink",
+      "symbol": "LINK",
+      "token_name": "Chainlink",
+      "cexs": [
+        "Coinbase",
+        "Kraken"
+      ],
+      "observed_at": "2026-12-04T00:00:00Z",
+      "title": "BRANCH_DELETED: LINK (demo/chainlink) branch feature/x deleted",
+      "summary": "Branch feature/x of demo/chainlink (head bc40cbd02e14) is no longer listed.",
+      "links": {
+        "repo": "https://github.com/demo/chainlink",
+        "branches": "https://github.com/demo/chainlink/branches",
+        "previous_commit": "https://github.com/demo/chainlink/commit/bc40cbd02e14eee5e49134f9a1a2414d90718ee0"
+      },
+      "details": {
+        "branch": "feature/x",
+        "branch_head": "bc40cbd02e14eee5e49134f9a1a2414d90718ee0",
+        "head_kept_on_another_branch": false
+      }
+    },
+    {
+      "id": "eb468bbaec910367",
+      "event_type": "MASS_DELETION",
+      "severity": "HIGH",
+      "category": "lost_code",
+      "repo": "demo/v3-core",
+      "symbol": "UNI",
+      "token_name": "Uniswap",
+      "cexs": [
+        "Binance",
+        "OKX"
+      ],
+      "observed_at": "2026-12-05T00:00:00Z",
+      "title": "MASS_DELETION: UNI (demo/v3-core) 2400 lines deleted, 25 files removed",
+      "summary": "Between 56820fd85335 and 3e42bae77d98 on demo/v3-core, the compare diff shows 2400 deleted lines and 25 removed files (thresholds: 500 deletions or 20 removed files), across 30 changed files.",
+      "links": {
+        "repo": "https://github.com/demo/v3-core",
+        "compare": "https://github.com/demo/v3-core/compare/56820fd85335fb5018796b7075519c1ce0c4af42...3e42bae77d986ac97e2e6aac47d7362759f1f734"
+      },
+      "details": {
+        "files": 30,
+        "additions": 10,
+        "deletions": 2400,
+        "deleted_files": 25,
+        "files_truncated": false,
+        "before_head": "56820fd85335fb5018796b7075519c1ce0c4af42",
+        "after_head": "3e42bae77d986ac97e2e6aac47d7362759f1f734",
+        "thresholds": {
+          "mass_min_deletions": 500,
+          "mass_min_deleted_files": 20
+        }
+      }
+    },
+    {
+      "id": "23e139c33ce05a03",
+      "event_type": "NEW_COMMITS",
+      "severity": "INFO",
+      "category": "codebase_change",
+      "repo": "demo/v3-core",
+      "symbol": "UNI",
+      "token_name": "Uniswap",
+      "cexs": [
+        "Binance",
+        "OKX"
+      ],
+      "observed_at": "2026-12-05T00:00:00Z",
+      "title": "NEW_COMMITS: UNI (demo/v3-core) 1 new commit(s) on main",
+      "summary": "The default branch main of demo/v3-core moved from 56820fd85335 to 3e42bae77d98 (1 commit(s) ahead). Latest commit: remove legacy contracts",
+      "links": {
+        "repo": "https://github.com/demo/v3-core",
+        "compare": "https://github.com/demo/v3-core/compare/56820fd85335fb5018796b7075519c1ce0c4af42...3e42bae77d986ac97e2e6aac47d7362759f1f734",
+        "commit": "https://github.com/demo/v3-core/commit/3e42bae77d986ac97e2e6aac47d7362759f1f734"
+      },
+      "details": {
+        "branch": "main",
+        "before_head": "56820fd85335fb5018796b7075519c1ce0c4af42",
+        "after_head": "3e42bae77d986ac97e2e6aac47d7362759f1f734",
+        "commits_ahead": 1,
+        "latest_commit": {
+          "sha": "3e42bae77d986ac97e2e6aac47d7362759f1f734",
+          "date": "2026-12-01T00:00:00Z",
+          "author": "Demo Dev",
+          "message": "remove legacy contracts"
+        },
+        "files": 30,
+        "additions": 10,
+        "deletions": 2400
+      }
+    },
+    {
+      "id": "18ac814e233fee57",
+      "event_type": "DMCA_TAKEDOWN",
+      "severity": "CRITICAL",
+      "category": "lost_code",
+      "repo": "demo/avalanchego",
+      "symbol": "AVAX",
+      "token_name": "Avalanche",
+      "cexs": [
+        "Coinbase",
+        "Gemini"
+      ],
+      "observed_at": "2026-12-06T00:00:00Z",
+      "title": "DMCA_TAKEDOWN: AVAX (demo/avalanchego) repository returns 451",
+      "summary": "The public repository demo/avalanchego returns HTTP 451 (unavailable for legal reasons, e.g. a DMCA takedown). Last seen default-branch head: 6e219f03136c.",
+      "links": {
+        "repo": "https://github.com/demo/avalanchego"
+      },
+      "details": {
+        "http_status": 451,
+        "previous_head": "6e219f03136ce4a090d9a27cec4e6882e09d364c",
+        "previous_default_branch": "main",
+        "previous_branches": [
+          "feature/x",
+          "main",
+          "release/1.0"
+        ]
+      }
+    },
+    {
+      "id": "4763fc82209e6053",
+      "event_type": "REPO_ARCHIVED",
+      "severity": "HIGH",
+      "category": "lost_code",
+      "repo": "demo/litecoin",
+      "symbol": "LTC",
+      "token_name": "Litecoin",
+      "cexs": [
+        "Coinbase"
+      ],
+      "observed_at": "2026-12-06T00:00:00Z",
+      "title": "REPO_ARCHIVED: LTC (demo/litecoin) was archived",
+      "summary": "The repository demo/litecoin is now marked archived (read-only) on GitHub.",
+      "links": {
+        "repo": "https://github.com/demo/litecoin"
+      },
+      "details": {}
+    },
+    {
+      "id": "376599f13bbfeadf",
+      "event_type": "REPO_DELETED",
+      "severity": "CRITICAL",
+      "category": "lost_code",
+      "repo": "demo/dogecoin",
+      "symbol": "DOGE",
+      "token_name": "Dogecoin",
+      "cexs": [
+        "Kraken",
+        "Binance"
+      ],
+      "observed_at": "2026-12-07T00:00:00Z",
+      "title": "REPO_DELETED: DOGE (demo/dogecoin) repository returns 404",
+      "summary": "The public repository demo/dogecoin is no longer reachable (HTTP 404: deleted, renamed or made private). Last seen default-branch head: a379c3af477a.",
+      "links": {
+        "repo": "https://github.com/demo/dogecoin"
+      },
+      "details": {
+        "http_status": 404,
+        "previous_head": "a379c3af477a54a1086714b49a6aca803d9f9107",
+        "previous_default_branch": "master",
+        "previous_branches": [
+          "feature/x",
+          "master",
+          "release/1.0"
+        ]
+      }
+    }
+  ]
+}
